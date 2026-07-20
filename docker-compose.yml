@@ -1,0 +1,25 @@
+version: "3.8"
+
+services:
+  bd:
+    image: mysql:8.0
+    container_name: mantis_mysql
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: mantis
+      MYSQL_USER: mantis
+      MYSQL_PASSWORD: 123
+    ports:
+      - "3306:3306"
+
+  mantis:
+    build: .
+    container_name: mantisbt
+    restart: always
+    ports:
+      - "8083:80"
+    volumes:
+      - ./:/var/www/html
+    depends_on:
+      - bd
